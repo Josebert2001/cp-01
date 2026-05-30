@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CyberPath — A Cybersecurity Aptitude Dossier | Dept. of Cybersecurity, UniUyo</title>
-<meta name="description" content="A personality-based career assessment for cybersecurity students. Discover your profile, best-fit roles, the tools to start with, and a 30-day roadmap. Department of Cybersecurity, University of Uyo.">
+<meta name="description" content="Understand the six fields of cybersecurity, find the mindset that fits you, and take a short assessment for your best-fit path, tools and a 30-day roadmap. Department of Cybersecurity, University of Uyo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,8 +22,9 @@
   --accent-deep:#8E2811;
   --t-red:#A8331C;    --t-red-bg:#F4E2D9;
   --t-blue:#1C567F;   --t-blue-bg:#DCE6ED;
-  --t-purple:#5E4291; --t-purple-bg:#E5DEF0;
-  --t-teal:#15715A;   --t-teal-bg:#D8EAE1;
+  --t-purple:#6B3FA0; --t-purple-bg:#E7DEF2;
+  --t-eng:#3F7A3F;    --t-eng-bg:#DDEBDB;
+  --t-ai:#0E6E7C;     --t-ai-bg:#D5E9EC;
   --t-grc:#9A6A0E;    --t-grc-bg:#F0E6CF;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --sans:'Hanken Grotesk',-apple-system,sans-serif;
@@ -62,40 +63,90 @@ body::before{
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes inkup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-.hero{padding:62px 0 30px;display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:start}
+/* Intro */
+.hero{padding:58px 0 26px;display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:start}
 .hero-main .issue{font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;opacity:0;animation:inkup .6s .05s forwards}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7.5vw,82px);line-height:0.95;letter-spacing:-0.035em;margin-bottom:26px;opacity:0;animation:inkup .7s .12s forwards}
 .hero h1 em{font-style:italic;font-weight:400}
 .hero h1 .u{color:var(--accent);font-style:italic;font-weight:400}
-.hero-lede{font-size:18px;color:var(--ink-2);max-width:440px;margin-bottom:34px;opacity:0;animation:inkup .7s .22s forwards;line-height:1.55}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:inkup .7s .32s forwards}
+.hero-lede{font-size:18px;color:var(--ink-2);max-width:440px;margin-bottom:30px;opacity:0;animation:inkup .7s .22s forwards;line-height:1.55}
+.cta-col{display:flex;flex-direction:column;gap:14px;align-items:flex-start;opacity:0;animation:inkup .7s .32s forwards}
 .btn{font-family:var(--sans);font-weight:600;font-size:15px;padding:15px 30px;cursor:pointer;border:2px solid var(--ink);transition:transform .14s,background .2s,color .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:10px;border-radius:0;letter-spacing:0.01em}
 .btn:active{transform:translate(2px,2px)}
 .btn-primary{background:var(--ink);color:var(--paper-2);box-shadow:4px 4px 0 var(--accent)}
 .btn-primary:hover{box-shadow:6px 6px 0 var(--accent)}
 .btn-line{background:transparent;color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:var(--paper-2)}
+.txtlink{background:none;border:none;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--ink-2);cursor:pointer;border-bottom:1px solid var(--rule);padding:2px 0}
+.txtlink:hover{color:var(--accent);border-color:var(--accent)}
 .hero-side{border-left:1px solid var(--rule);padding-left:28px;opacity:0;animation:inkup .7s .4s forwards}
 .side-h{font-family:var(--mono);font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-3);padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
 .tracklist{list-style:none}
-.tracklist li{display:flex;align-items:baseline;gap:13px;padding:11px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
+.tracklist li{display:flex;align-items:baseline;gap:13px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
 .tracklist li:last-child{border-bottom:none}
 .tracklist .tk-no{font-family:var(--mono);font-size:11px;color:var(--ink-3);width:22px;flex-shrink:0}
 .tracklist .tk-name{font-weight:600;flex:1}
 .tracklist .tk-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border:1px solid;border-radius:2px;white-space:nowrap}
-.hero-foot{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:0.06em;display:flex;gap:24px;flex-wrap:wrap;padding:26px 0 8px;margin-top:14px;border-top:1px solid var(--rule);opacity:0;animation:inkup .7s .48s forwards}
+.hero-foot{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:0.06em;display:flex;gap:24px;flex-wrap:wrap;padding:24px 0 8px;margin-top:14px;border-top:1px solid var(--rule);opacity:0;animation:inkup .7s .48s forwards}
 
-.quiz{padding:54px 0 70px;max-width:720px;margin:0 auto}
+/* Field guide */
+.fields-wrap,.field-detail{padding:34px 0 80px;max-width:800px;margin:0 auto}
+.fg-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:30px;gap:16px}
+.fg-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-3);text-align:right}
+.fg-title{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6vw,54px);line-height:1.0;letter-spacing:-0.03em;margin-bottom:18px}
+.fg-title em{font-style:italic;color:var(--accent);font-weight:400}
+.fg-intro{font-size:17px;color:var(--ink-2);max-width:620px;line-height:1.55;margin-bottom:14px}
+
+.sec-label{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:12px;margin:42px 0 20px}
+.sec-label::before{content:attr(data-no);font-weight:600;color:var(--accent)}
+.sec-label .ln{flex:1;height:1px;background:var(--rule)}
+
+/* Mindset grid */
+.minds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.mind{text-align:left;background:none;border:none;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:18px 18px;cursor:pointer;transition:background .18s;font-family:inherit;color:inherit}
+.mind:hover{background:var(--paper-2)}
+.mind .m-arch{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-0.01em;display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.mind .m-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mind .m-field{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.mind .m-line{font-size:14px;color:var(--ink-2);line-height:1.5}
+
+/* Field list */
+.fg-list{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.fg-card{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--rule);cursor:pointer;transition:padding-left .2s,background .18s;text-align:left;background:none;border-left:none;border-right:none;border-top:none;font-family:inherit;color:inherit;width:100%}
+.fg-card:hover{padding-left:18px;background:var(--paper-2)}
+.fg-no{font-family:var(--serif);font-style:italic;font-size:36px;line-height:1;color:var(--accent);width:48px}
+.fg-card-body h3{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-0.01em;margin-bottom:3px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fg-card-body .fg-pill{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border:1px solid;border-radius:2px}
+.fg-card-body p{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.fg-arrow{font-family:var(--serif);font-size:26px;color:var(--ink-3);transition:transform .2s,color .2s}
+.fg-card:hover .fg-arrow{transform:translateX(4px);color:var(--accent)}
+.fg-cta{margin-top:40px;text-align:center;padding-top:30px;border-top:2px solid var(--ink)}
+.fg-cta p{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);margin-bottom:18px}
+
+/* Field detail */
+.fd-band{border:2px solid var(--ink);background:var(--card);padding:32px 30px 28px;margin-bottom:2px}
+.fd-band .classline{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.fd-band .classline .sq{width:11px;height:11px;border-radius:2px}
+.fd-rows{border:2px solid var(--ink);border-top:none;background:var(--card);padding:4px 30px 14px}
+.day-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.day-list li{display:flex;gap:14px;font-size:16px;line-height:1.5;color:var(--ink)}
+.day-list li::before{content:"→";color:var(--accent);font-weight:600;flex-shrink:0}
+
+.card-archetype{font-family:var(--serif);font-weight:600;font-size:clamp(38px,8vw,68px);line-height:0.9;letter-spacing:-0.03em;margin-bottom:14px}
+.card-sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(17px,2.6vw,22px);color:var(--ink-2);max-width:520px;line-height:1.3}
+
+/* Quiz */
+.quiz{padding:46px 0 70px;max-width:720px;margin:0 auto}
 .q-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2)}
 .q-meta .pct{color:var(--accent)}
-.bar{height:2px;background:var(--rule);position:relative;margin-bottom:54px}
+.bar{height:2px;background:var(--rule);position:relative;margin-bottom:48px}
 .bar-fill{position:absolute;inset:0 auto 0 0;height:2px;background:var(--ink);width:0;transition:width .5s cubic-bezier(.2,.7,.3,1)}
 .bar-fill::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;background:var(--accent);border-radius:50%}
-.q-head{display:flex;gap:24px;align-items:flex-start;margin-bottom:40px}
+.q-head{display:flex;gap:24px;align-items:flex-start;margin-bottom:38px}
 .q-numeral{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(54px,11vw,96px);line-height:0.8;color:var(--accent);flex-shrink:0}
-.q-text{font-family:var(--serif);font-weight:500;font-size:clamp(24px,4.2vw,36px);line-height:1.12;letter-spacing:-0.02em;padding-top:6px}
+.q-text{font-family:var(--serif);font-weight:500;font-size:clamp(23px,4.2vw,35px);line-height:1.14;letter-spacing:-0.02em;padding-top:6px}
 .opts{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
-.opt{display:flex;align-items:center;gap:18px;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--rule);padding:20px 6px;cursor:pointer;transition:padding-left .2s,background .18s;font-family:var(--sans);font-size:16.5px;color:var(--ink);line-height:1.4}
+.opt{display:flex;align-items:center;gap:18px;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--rule);padding:19px 6px;cursor:pointer;transition:padding-left .2s,background .18s;font-family:var(--sans);font-size:16.5px;color:var(--ink);line-height:1.4}
 .opt:hover{padding-left:18px;background:var(--paper-2)}
 .opt .key{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink-3);width:26px;flex-shrink:0;transition:color .18s}
 .opt .lbl{flex:1}
@@ -104,21 +155,19 @@ body::before{
 .opt.sel .key{color:var(--accent)}
 .opt.sel .lbl{font-weight:600}
 .opt.sel .tick{color:var(--accent)}
-.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:42px;gap:14px}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:14px}
 .btn-back{background:none;border:none;color:var(--ink-3);font-family:var(--mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 0}
 .btn-back:hover{color:var(--ink)}
 .q-hint{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:0.08em;text-align:center;flex:1}
 
+/* Result */
 .dossier{padding:36px 0 80px}
 .stamp-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-3);padding-bottom:14px;border-bottom:2px solid var(--ink)}
 .card-main{border:2px solid var(--ink);border-top:none;background:var(--card);position:relative;overflow:hidden}
 .card-band{padding:34px 34px 30px;border-bottom:1px solid var(--rule);position:relative}
 .card-band .classline{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
 .card-band .classline .sq{width:11px;height:11px;border-radius:2px}
-.card-archetype{font-family:var(--serif);font-weight:600;font-size:clamp(40px,9vw,76px);line-height:0.9;letter-spacing:-0.03em;margin-bottom:14px}
-.card-sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(17px,2.6vw,22px);color:var(--ink-2);max-width:520px;line-height:1.3}
 .stamp{position:absolute;top:26px;right:26px;border:2.5px solid;border-radius:7px;padding:8px 13px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;transform:rotate(7deg);opacity:0.92}
-
 .grid-rows{padding:0 34px}
 .drow{padding:26px 0;border-bottom:1px solid var(--rule)}
 .drow:last-child{border-bottom:none}
@@ -156,7 +205,7 @@ body::before{
 .rs-txt{font-size:15.5px;line-height:1.5;color:var(--ink)}
 
 .dossier-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.dossier-actions .btn{flex:1;justify-content:center;min-width:180px}
+.dossier-actions .btn{flex:1;justify-content:center;min-width:170px}
 
 footer{margin-top:14px;padding:34px 0 56px;border-top:2px solid var(--ink);text-align:center;position:relative;z-index:1}
 footer .f-mark{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-0.01em;margin-bottom:8px}
@@ -166,10 +215,11 @@ footer a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid v
 footer a:hover{color:var(--accent)}
 
 @media(max-width:760px){
-  .hero{grid-template-columns:1fr;gap:36px;padding:42px 0 20px}
+  .hero{grid-template-columns:1fr;gap:34px;padding:40px 0 18px}
   .hero-side{border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:24px}
   .mast-title{font-size:24px}
-  .card-band,.grid-rows{padding-left:20px;padding-right:20px}
+  .card-band,.grid-rows,.fd-rows{padding-left:20px;padding-right:20px}
+  .fd-band{padding-left:20px;padding-right:20px}
   .stamp{position:static;display:inline-block;transform:rotate(-2deg);margin-top:16px}
   .m-row{grid-template-columns:92px 1fr 38px;gap:10px}
   .dossier-actions .btn{min-width:100%}
@@ -192,31 +242,104 @@ footer a:hover{color:var(--accent)}
   </header>
   <div class="subrule"><span>Career Self-Assessment</span><span>Confidential · For the holder</span><span id="sub-status">Ready</span></div>
 
+  <!-- INTRO -->
   <section id="screen-intro" class="screen active">
     <div class="hero">
       <div class="hero-main">
-        <div class="issue">Know yourself before you choose the field</div>
+        <div class="issue">Understand the field before you choose it</div>
         <h1>Which <span class="u">cyber</span> are <em>you</em>?</h1>
-        <p class="hero-lede">Nine questions. One honest profile. Discover the security path that fits how your mind actually works — plus the roles, tools and a 30-day plan to begin.</p>
-        <div class="cta-row">
-          <button class="btn btn-primary" onclick="startQuiz()">Open the assessment <span>→</span></button>
-          <button class="btn btn-line" onclick="document.querySelector('.hero-side').scrollIntoView({behavior:'smooth'})">The five tracks</button>
+        <p class="hero-lede">Cybersecurity is six fields, not one. Start by reading what each is and the kind of person it suits — then take a short assessment to see where you fit, with roles, tools and a 30-day plan.</p>
+        <div class="cta-col">
+          <button class="btn btn-primary" onclick="openFields()">Start with the six fields <span>→</span></button>
+          <button class="txtlink" onclick="startQuiz()">or skip straight to the assessment →</button>
         </div>
-        <div class="hero-foot"><span>⊹ ~3 minutes</span><span>⊹ no sign-up</span><span>⊹ retake freely</span></div>
+        <div class="hero-foot"><span>⊹ read first, ~5 min</span><span>⊹ no sign-up</span><span>⊹ retake freely</span></div>
       </div>
       <aside class="hero-side">
-        <div class="side-h">The classification</div>
+        <div class="side-h">The six fields · tap to read</div>
         <ul class="tracklist">
-          <li><span class="tk-no">01</span><span class="tk-name">Red Team</span><span class="tk-tag" style="color:var(--t-red);border-color:var(--t-red)">Offence</span></li>
-          <li><span class="tk-no">02</span><span class="tk-name">Blue Team</span><span class="tk-tag" style="color:var(--t-blue);border-color:var(--t-blue)">Defence</span></li>
-          <li><span class="tk-no">03</span><span class="tk-name">Engineering</span><span class="tk-tag" style="color:var(--t-purple);border-color:var(--t-purple)">Build</span></li>
-          <li><span class="tk-no">04</span><span class="tk-name">AI Security</span><span class="tk-tag" style="color:var(--t-teal);border-color:var(--t-teal)">Intel</span></li>
-          <li><span class="tk-no">05</span><span class="tk-name">GRC</span><span class="tk-tag" style="color:var(--t-grc);border-color:var(--t-grc)">Risk</span></li>
+          <li onclick="openField('red')" style="cursor:pointer"><span class="tk-no">01</span><span class="tk-name">Red Team</span><span class="tk-tag" style="color:var(--t-red);border-color:var(--t-red)">Offence</span></li>
+          <li onclick="openField('blue')" style="cursor:pointer"><span class="tk-no">02</span><span class="tk-name">Blue Team</span><span class="tk-tag" style="color:var(--t-blue);border-color:var(--t-blue)">Defence</span></li>
+          <li onclick="openField('purple')" style="cursor:pointer"><span class="tk-no">03</span><span class="tk-name">Purple Team</span><span class="tk-tag" style="color:var(--t-purple);border-color:var(--t-purple)">Both</span></li>
+          <li onclick="openField('eng')" style="cursor:pointer"><span class="tk-no">04</span><span class="tk-name">Engineering</span><span class="tk-tag" style="color:var(--t-eng);border-color:var(--t-eng)">Build</span></li>
+          <li onclick="openField('ai')" style="cursor:pointer"><span class="tk-no">05</span><span class="tk-name">AI Security</span><span class="tk-tag" style="color:var(--t-ai);border-color:var(--t-ai)">Intel</span></li>
+          <li onclick="openField('grc')" style="cursor:pointer"><span class="tk-no">06</span><span class="tk-name">GRC</span><span class="tk-tag" style="color:var(--t-grc);border-color:var(--t-grc)">Risk</span></li>
         </ul>
       </aside>
     </div>
   </section>
 
+  <!-- FIELD GUIDE -->
+  <section id="screen-fields" class="screen">
+    <div class="fields-wrap">
+      <div class="fg-top">
+        <button class="btn-back" onclick="restart()"><span>←</span> Home</button>
+        <span class="fg-kicker">Field Guide · choose by mindset or by field</span>
+      </div>
+      <h2 class="fg-title">Cybersecurity is six fields — <em>which is you?</em></h2>
+      <p class="fg-intro">There's no single "cybersecurity job." It's a map of related fields, and the best way to choose is to start from who you are. Below: first the six mindsets — a quick way to spot yourself — then a full explanation of each field. Tap any to read more.</p>
+
+      <div class="sec-label" data-no="A —"><span>The six mindsets — which one sounds like you?</span><span class="ln"></span></div>
+      <div class="minds" id="minds-grid"></div>
+
+      <div class="sec-label" data-no="B —"><span>The six fields, explained</span><span class="ln"></span></div>
+      <div class="fg-list" id="fg-list"></div>
+
+      <div class="fg-cta">
+        <p>Read enough? See exactly where you fit.</p>
+        <button class="btn btn-primary" onclick="startQuiz()">Take the assessment <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIELD DETAIL -->
+  <section id="screen-field" class="screen">
+    <div class="field-detail">
+      <div class="fg-top">
+        <button class="btn-back" onclick="openFields()"><span>←</span> All fields</button>
+        <span class="fg-kicker" id="fd-kicker"></span>
+      </div>
+      <div class="fd-band" id="fd-band">
+        <div class="classline" id="fd-class"><span class="sq"></span><span id="fd-class-txt"></span></div>
+        <h2 class="card-archetype" id="fd-name"></h2>
+        <p class="card-sub" id="fd-tag"></p>
+      </div>
+      <div class="fd-rows">
+        <div class="drow">
+          <div class="drow-h" data-no="01"><span>The mindset</span><span class="ln"></span></div>
+          <p class="lead" id="fd-mind"></p>
+        </div>
+        <div class="drow">
+          <div class="drow-h" data-no="02"><span>What it is</span><span class="ln"></span></div>
+          <p class="lead" id="fd-what"></p>
+        </div>
+        <div class="drow">
+          <div class="drow-h" data-no="03"><span>What you actually do</span><span class="ln"></span></div>
+          <ul class="day-list" id="fd-day"></ul>
+        </div>
+        <div class="drow">
+          <div class="drow-h" data-no="04"><span>Who it suits</span><span class="ln"></span></div>
+          <p class="lead" id="fd-fits"></p>
+        </div>
+        <div class="drow">
+          <div class="drow-h" data-no="05"><span>Example roles</span><span class="ln"></span></div>
+          <div class="careers" id="fd-careers"></div>
+        </div>
+        <div class="drow">
+          <div class="drow-h" data-no="06"><span>Tools &amp; first certs</span><span class="ln"></span></div>
+          <div class="inv" id="fd-tools"></div>
+          <p class="inv-note" id="fd-note"></p>
+        </div>
+      </div>
+      <div class="dossier-actions">
+        <button class="btn btn-line" id="fd-prev">‹ Previous</button>
+        <button class="btn btn-primary" onclick="startQuiz()">Take the assessment <span>→</span></button>
+        <button class="btn btn-line" id="fd-next">Next ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
   <section id="screen-quiz" class="screen">
     <div class="quiz">
       <div class="q-meta">
@@ -237,6 +360,7 @@ footer a:hover{color:var(--accent)}
     </div>
   </section>
 
+  <!-- RESULT -->
   <section id="screen-result" class="screen">
     <div class="dossier">
       <div class="stamp-row"><span>Profile Classification</span><span id="d-serial">FILE · ——</span></div>
@@ -273,7 +397,8 @@ footer a:hover{color:var(--accent)}
       </div>
       <div class="dossier-actions">
         <button class="btn btn-primary" onclick="shareResult()"><span id="share-ico">↗</span> <span id="share-txt">Share my profile</span></button>
-        <button class="btn btn-line" onclick="restart()"><span>↻</span> Retake the assessment</button>
+        <button class="btn btn-line" onclick="openFields()"><span>☰</span> Read the fields</button>
+        <button class="btn btn-line" onclick="restart()"><span>↻</span> Retake</button>
       </div>
     </div>
   </section>
@@ -287,93 +412,133 @@ footer a:hover{color:var(--accent)}
 </div>
 
 <script>
-const TRACK={red:{v:'--t-red',bg:'--t-red-bg'},blue:{v:'--t-blue',bg:'--t-blue-bg'},purple:{v:'--t-purple',bg:'--t-purple-bg'},ai:{v:'--t-teal',bg:'--t-teal-bg'},grc:{v:'--t-grc',bg:'--t-grc-bg'}};
-const NAMES={red:'Red Team',blue:'Blue Team',purple:'Engineering',ai:'AI Security',grc:'GRC'};
+const TRACK={
+  red:{v:'--t-red',bg:'--t-red-bg'},
+  blue:{v:'--t-blue',bg:'--t-blue-bg'},
+  purple:{v:'--t-purple',bg:'--t-purple-bg'},
+  eng:{v:'--t-eng',bg:'--t-eng-bg'},
+  ai:{v:'--t-ai',bg:'--t-ai-bg'},
+  grc:{v:'--t-grc',bg:'--t-grc-bg'}
+};
+const NAMES={red:'Red Team',blue:'Blue Team',purple:'Purple Team',eng:'Engineering',ai:'AI Security',grc:'GRC'};
+const FORDER=['red','blue','purple','eng','ai','grc'];
 const KEYS=['a','b','c','d'];
 
 const questions=[
 {text:"You're handed a complex system — a website, an app, a whole network. What's your first instinct?",options:[
   {t:"Look for weaknesses and ways to break in",s:{red:3,purple:1}},
   {t:"Work out how it's defended and how to harden it",s:{blue:3,purple:1}},
-  {t:"Think about how to build it better and smarter",s:{purple:2,ai:2}},
-  {t:"Consider the rules, risks and consequences around it",s:{grc:3,blue:1}}]},
+  {t:"Think about how to build it better and more securely",s:{eng:3,ai:1}},
+  {t:"Weigh the rules, risks and consequences around it",s:{grc:3}}]},
 {text:"Which of these would genuinely excite you?",options:[
   {t:"Legally breaking into a test system, then writing the report",s:{red:3}},
   {t:"Watching live threats and stopping attacks in real time",s:{blue:3}},
-  {t:"Building an AI tool that detects attacks on its own",s:{ai:3,purple:1}},
-  {t:"Designing the policies that protect a whole organisation",s:{grc:3}}]},
+  {t:"Running an attack, then helping the defenders learn to catch it",s:{purple:3}},
+  {t:"Building an AI tool that detects attacks on its own",s:{ai:3,eng:1}}]},
 {text:"A company just got hacked. Which seat do you naturally take?",options:[
-  {t:"The one simulating attacks so the next breach never lands",s:{red:3}},
-  {t:"The one reading the logs and containing the damage",s:{blue:3}},
-  {t:"The engineer patching the flaw at the source, in the code",s:{purple:3,red:1}},
-  {t:"The auditor finding what failed and fixing the process",s:{grc:3}}]},
+  {t:"Simulating attacks so the next breach never lands",s:{red:3}},
+  {t:"Reading the logs and containing the damage",s:{blue:3}},
+  {t:"Patching the flaw at the source, in the code",s:{eng:3,red:1}},
+  {t:"Auditing what failed and fixing the process",s:{grc:3}}]},
 {text:"How do you prefer to work?",options:[
   {t:"Independently — hunting for problems on my own",s:{red:3,ai:1}},
-  {t:"In a tight team, watching and responding together",s:{blue:3}},
-  {t:"Building systems that keep working when I'm not there",s:{purple:2,ai:3}},
-  {t:"Advising and guiding — helping others decide well",s:{grc:3}}]},
+  {t:"Bridging the attack and defence teams so both get sharper",s:{purple:3}},
+  {t:"Building systems that keep working when I'm not there",s:{eng:3}},
+  {t:"Automating the boring parts so the work scales itself",s:{ai:3}}]},
 {text:"Which line describes you best?",options:[
   {t:"Curious — I have to know how things really work",s:{red:3,purple:1}},
   {t:"Vigilant — I notice the details everyone else misses",s:{blue:3}},
-  {t:"A builder — I solve problems by making things with code",s:{purple:3,ai:2}},
+  {t:"A builder — I solve problems by making things with code",s:{eng:3,ai:1}},
   {t:"Orderly — I like clear process, structure and proof",s:{grc:3}}]},
-{text:"It's the weekend and you've got free time. What sounds fun?",options:[
-  {t:"A Capture-the-Flag hacking challenge",s:{red:3,blue:1}},
-  {t:"Reading how analysts unravelled a real malware attack",s:{blue:3,ai:1}},
-  {t:"Building a small app and testing whether it's secure",s:{purple:3,ai:1}},
+{text:"A free weekend. Which of these sounds like fun?",options:[
+  {t:"Reading how analysts unravelled a real malware attack",s:{blue:3}},
+  {t:"Attacking a lab machine, then writing the rule that detects it",s:{purple:3}},
+  {t:"Training a small model or scripting something clever",s:{ai:3}},
   {t:"Digging into cybersecurity laws and frameworks",s:{grc:3}}]},
 {text:"Which topic pulls you in the most?",options:[
-  {t:"Network exploitation and penetration testing",s:{red:3}},
-  {t:"Incident response and digital forensics",s:{blue:3}},
-  {t:"Application security and cloud security",s:{purple:3,ai:1}},
+  {t:"Threat hunting and adversary emulation",s:{purple:3}},
+  {t:"Application security and cloud security",s:{eng:3,ai:1}},
+  {t:"AI security and threat intelligence",s:{ai:3}},
   {t:"Risk management and security governance",s:{grc:3}}]},
 {text:"Pick a single cybersecurity superpower:",options:[
-  {t:"Seeing vulnerabilities nobody else can find",s:{red:3,purple:1}},
   {t:"Detecting a threat the instant it appears",s:{blue:3,ai:1}},
-  {t:"Building systems that simply cannot be broken",s:{purple:3,ai:1}},
-  {t:"Making an entire organisation do the right thing",s:{grc:3}}]},
+  {t:"Speaking both attack and defence fluently",s:{purple:3}},
+  {t:"Building systems that simply cannot be broken",s:{eng:3}},
+  {t:"Predicting an attacker's next move from the data",s:{ai:3}}]},
 {text:"Three years from now, where do you want to be?",options:[
   {t:"An ethical hacker or bug-bounty hunter",s:{red:3}},
-  {t:"Running a SOC team or leading forensics",s:{blue:3}},
-  {t:"Building AI-powered security tools, or in cloud/app security",s:{ai:3,purple:2}},
+  {t:"A threat hunter or detection engineer bridging both sides",s:{purple:3}},
+  {t:"Building AI-powered security tools",s:{ai:3,eng:1}},
   {t:"Consulting on security strategy and compliance",s:{grc:3}}]}
 ];
 
 const profiles={
 red:{track:"red",class:"Track 01 · Offensive Security",arch:"The Breaker",stamp:"Red Team",
+mind:"Curious and relentless — you have to know how things break.",
 sub:"You think like the attacker — which is exactly what keeps the defenders honest.",
-personality:"You're a natural problem-solver who thinks like an adversary. You're <span class='hl'>curious, relentless and creative under pressure</span>. You don't take \"it's secure\" on trust — you need to prove it. You love the hunt, and you understand things most deeply by taking them apart.",
+what:"Offensive security is the art of attacking systems <em>legally</em>, on purpose, to find their weaknesses before real criminals do. Red teamers are hired, authorised attackers — they break in so the organisation can fix what's broken.",
+day:["Plan an authorised engagement and map out a target system","Scan for weaknesses, then carefully exploit them in a controlled way","Try to move deeper — like a real attacker would — without causing damage","Write a clear report showing exactly how you got in and how to close the gap"],
+fits:"You'll love this if you're <span class='hl'>curious, persistent and creative</span>, enjoy puzzles, and don't mind failing ten times before something finally works. Offensive work rewards people who think like an opponent and refuse to accept that something is \u201csecure\u201d until they've tried to break it.",
+personality:"You're a natural problem-solver who thinks like an adversary. You're <span class='hl'>curious, relentless and creative under pressure</span>. You don't take \u201cit's secure\u201d on trust — you need to prove it. You love the hunt, and you understand things most deeply by taking them apart.",
 careers:[{n:"Penetration Tester",d:"Legally hack systems to find the holes before criminals do."},{n:"Ethical Hacker",d:"Test an organisation's full defences, end to end."},{n:"Bug-Bounty Hunter",d:"Find real flaws in live products and get paid for each one."},{n:"Vulnerability Researcher",d:"Discover zero-days and entirely new attack techniques."}],
 tools:["Kali Linux","Nmap","Burp Suite","Metasploit","Wireshark","Gophish","TryHackMe","HackTheBox"],
 note:"Aim toward the OSCP and CEH certifications as you grow.",
 road:[{w:"Week 1–2",t:"Set up Kali Linux. Lock down Linux basics and networking — TCP/IP, DNS, HTTP."},{w:"Week 3",t:"Start TryHackMe's free Pre-Security and Intro to Cyber paths."},{w:"Week 4",t:"Drill the OWASP Top 10 hands-on with DVWA, a deliberately vulnerable web app."},{w:"Day 30",t:"Attempt your first CTF on PicoCTF or HackTheBox. Write up everything you learn."}]},
 
 blue:{track:"blue",class:"Track 02 · Defensive Security",arch:"The Sentinel",stamp:"Blue Team",
+mind:"Watchful and calm — steady when the alarms start going off.",
 sub:"While others hunt for gaps, you build the walls — and watch who's climbing them.",
+what:"Defensive security is about protection, monitoring and response. Blue teamers are the guards watching the systems around the clock, and the first responders when an attack actually happens. If red team is the burglar, blue team is the alarm system, the camera and the detective combined.",
+day:["Watch live alerts in a Security Operations Centre (SOC) for anything suspicious","Investigate whether an alert is a real threat or a false alarm","Respond to incidents — contain the damage, remove the attacker, recover systems","Analyse malware and trace what an attacker did, step by step, after a breach"],
+fits:"This suits you if you're <span class='hl'>calm under pressure, patient and detail-oriented</span>. Defenders notice the small signals everyone else misses and stay steady when alarms are going off. It's also one of the most stable, in-demand corners of the whole field.",
 personality:"You're <span class='hl'>vigilant, precise and calm under pressure</span>. You care about protecting people and systems, and you're the one others lean on when something goes wrong. You catch the small signals everyone else walks past.",
 careers:[{n:"SOC Analyst",d:"Monitor security alerts and respond to threats in real time."},{n:"Incident Responder",d:"Lead the room during a breach — contain, investigate, recover."},{n:"Malware Analyst",d:"Reverse-engineer malicious code to understand how it works."},{n:"Forensics Investigator",d:"Collect and analyse the digital evidence after an attack."}],
 tools:["Wireshark","Splunk","VirusTotal","PhishTank","URLVoid","Wazuh","Autopsy","Security Onion"],
 note:"Build toward CompTIA Security+, then CySA+ or GCIH.",
 road:[{w:"Week 1",t:"Learn what a SOC and a SIEM actually do. Watch free Blue Team intro material."},{w:"Week 2",t:"Analyse real suspicious files and links with VirusTotal, URLVoid and PhishTank."},{w:"Week 3",t:"Take Google's Phishing Quiz and the OpenDNS quiz. Begin Security+ study."},{w:"Day 30",t:"Join Blue Team Labs Online (free tier) and finish your first investigation."}]},
 
-purple:{track:"purple",class:"Track 03 · Security Engineering",arch:"The Architect",stamp:"AppSec",
+purple:{track:"purple",class:"Track 03 · Purple Teaming",arch:"The Bridge",stamp:"Purple Team",
+mind:"Versatile and collaborative — fluent in both attack and defence.",
+sub:"You speak both attack and defence fluently — and make each side sharper.",
+what:"Purple teaming isn't a separate wall — it's red and blue working as one loop. An attack is run, then handed straight to the defenders to detect and block, then tested again. As the saying goes: <em>\u201cblue and red are nouns, but purple is a verb.\u201d</em> Purple people are cross-skilled, and they're increasingly in high demand.",
+day:["Run a known attack technique, then sit with defenders to see if it was caught","Tune detection rules to close the gap, then re-run the attack to confirm","Use frameworks like MITRE ATT&CK as a shared language between both sides","Translate offensive findings into concrete defensive improvements"],
+fits:"This is for people who are <span class='hl'>collaborative, versatile and curious about both sides</span>. You don't want to pick only attack or only defence — you want to understand the whole fight. It's one of the fastest-growing and best-paid directions in the field right now.",
+personality:"You're <span class='hl'>versatile, collaborative and genuinely curious about both sides</span>. You refuse to be boxed into pure attack or pure defence — you want to see the whole picture and make every side sharper. People like you are rare, and the industry is hungry for them.",
+careers:[{n:"Threat Hunter",d:"Proactively search systems for attackers who slipped past the alarms."},{n:"Detection Engineer",d:"Build and tune the rules that catch real attacks."},{n:"Adversary Emulation Specialist",d:"Mimic real threat groups to test the defences."},{n:"Security Validation Engineer",d:"Continuously prove whether the defences actually work."}],
+tools:["MITRE ATT&CK","Atomic Red Team","Caldera","Sigma Rules","Splunk","Wireshark","VECTR","TryHackMe"],
+note:"Blend offensive basics (CEH / OSCP) with defensive depth (CySA+ / GCIH).",
+road:[{w:"Week 1",t:"Get a foot in both camps — learn the core ideas of red and blue side by side."},{w:"Week 2",t:"Study MITRE ATT&CK deeply; it's the shared language of purple teaming."},{w:"Week 3",t:"Use Atomic Red Team to run one known technique and watch how it looks to a defender."},{w:"Day 30",t:"Pick one technique: attack it, detect it, then write up both sides of the loop."}]},
+
+eng:{track:"eng",class:"Track 04 · Security Engineering",arch:"The Architect",stamp:"AppSec",
+mind:"A builder at heart — you fix problems at the source.",
 sub:"You build things — and you build them to survive an attack. That makes you rare.",
+what:"Security engineering is the building side of cybersecurity. Instead of only finding problems, you design and build the systems that prevent them — secure code, secure cloud setups, secure pipelines. It sits right between the developers and the security team, which is why it's so valued.",
+day:["Review code and catch security flaws before software ships to users","Threat-model new features — asking \u201chow could this be abused?\u201d","Secure cloud infrastructure on AWS, Azure or Google Cloud","Build security checks directly into the development pipeline (DevSecOps)"],
+fits:"This is for <span class='hl'>builders and coders</span> — people who solve problems by making things, enjoy technical depth, and want to fix issues at the root rather than just point them out. If you already love writing code, this turns that into a security career.",
 personality:"You're a <span class='hl'>builder with security instincts</span>. You grasp both how to build and how to break, which puts you in the high-demand middle. You don't just want to find problems — you want to fix them at the source. Code, architecture and hard technical knots are where you come alive.",
 careers:[{n:"Application Security Engineer",d:"Review and secure code before it ever ships."},{n:"Cloud Security Engineer",d:"Secure infrastructure across AWS, Azure and GCP."},{n:"Security Engineer",d:"Design and build the systems that protect an organisation."},{n:"DevSecOps Engineer",d:"Bake security into the software pipeline from day one."}],
 tools:["Burp Suite","OWASP ZAP","GitHub","Snyk","Docker","SonarQube","AWS Free Tier","Semgrep"],
 note:"Security+ then a cloud cert (AWS / Azure security) is a strong combination.",
 road:[{w:"Week 1",t:"Study the OWASP Top 10 — injection, XSS, broken auth — and how to fix each."},{w:"Week 2",t:"Set up OWASP ZAP or Burp Community and test a web app you've built yourself."},{w:"Week 3",t:"Explore AWS/GCP free-tier security. Learn IAM roles and least privilege."},{w:"Day 30",t:"Ship a real security fix to an open-source project and document the find."}]},
 
-ai:{track:"ai",class:"Track 04 · AI Security & Intelligence",arch:"The Innovator",stamp:"AI Sec",
+ai:{track:"ai",class:"Track 05 · AI Security & Intelligence",arch:"The Innovator",stamp:"AI Sec",
+mind:"Forward-thinking — you build the tools everyone else will use.",
 sub:"You don't just defend — you build smarter defences that learn and adapt.",
+what:"This is the newest frontier of the field. It has two sides: using AI and automation to defend faster than humans can, and protecting AI systems themselves from being attacked or fooled. Threat intelligence — gathering and analysing information about attackers — lives here too.",
+day:["Build tools and scripts that detect and respond to threats automatically","Research how AI systems can be tricked or attacked, and how to defend them","Run OSINT investigations — piecing together public information about a threat","Map attacker behaviour using frameworks like MITRE ATT&CK"],
+fits:"This suits <span class='hl'>forward-thinkers and systems-thinkers</span> who are excited by AI, automation and building tools others will use. If you like being early to something and don't mind that the rules are still being written, this is the fastest-growing space in security right now.",
 personality:"You're a <span class='hl'>systems thinker who sees what's coming</span>. You're drawn to AI, automation and intelligence, and you want to aim them squarely at security problems. You're the kind of person who builds the tools everyone else ends up using — and this is the frontier the field is hiring for fastest.",
 careers:[{n:"AI Security Researcher",d:"Study how AI systems get attacked — and how to defend them."},{n:"Threat Intelligence Analyst",d:"Use data and AI to predict and map adversary behaviour."},{n:"Security Automation Engineer",d:"Build tools that automate detection and response."},{n:"ML Security Engineer",d:"Protect machine-learning models from adversarial attacks."}],
 tools:["Python","VirusTotal API","IntelBase","EmailOSINT","TinEye","Shodan","MITRE ATT&CK","Maltego"],
 note:"Pair Security+ with strong Python and the MITRE ATT&CK framework.",
 road:[{w:"Week 1",t:"Master the OSINT tools — EmailOSINT, IntelBase, TinEye, VirusTotal — on real cases."},{w:"Week 2",t:"Learn the MITRE ATT&CK framework: how attackers think at the intelligence level."},{w:"Week 3",t:"Write a Python script that auto-checks a URL against the VirusTotal API."},{w:"Day 30",t:"Build a simple threat dashboard from free APIs and push it to GitHub."}]},
 
-grc:{track:"grc",class:"Track 05 · Governance, Risk & Compliance",arch:"The Strategist",stamp:"GRC",
+grc:{track:"grc",class:"Track 06 · Governance, Risk & Compliance",arch:"The Strategist",stamp:"GRC",
+mind:"Organised and big-picture — you turn chaos into clear process.",
 sub:"While others fight the fires, you make sure they never start.",
+what:"Governance, Risk &amp; Compliance is the business and strategy side of cybersecurity. Rather than touching the technical systems directly, you make sure the whole organisation manages its risks and follows the rules — laws, standards and policies. It's often the least code-heavy path, and one of the easiest ways into the field.",
+day:["Assess what could go wrong and how serious each risk is","Write, review and enforce security policies people actually follow","Check the organisation against standards like ISO 27001 and Nigeria's NDPR","Advise leadership and translate technical risk into plain business language"],
+fits:"This is for people who are <span class='hl'>organised, big-picture and strong communicators</span> — who like structure, policy and working with people more than spending all day in code. If you come from a non-technical background, GRC is frequently the fastest and most stable way in.",
 personality:"You're <span class='hl'>organised, methodical and big-picture</span>. You care about how organisations run, what the rules are, and how to manage risk responsibly. You're a natural advisor and communicator — the person who turns chaos into clear, followable process. It's also one of the most stable, fastest ways into the field.",
 careers:[{n:"GRC Analyst",d:"Assess risk and make sure the security policies are followed."},{n:"Compliance Officer",d:"Keep the organisation meeting legal and industry standards."},{n:"Risk Manager",d:"Identify, weigh and reduce security risk across the business."},{n:"Security Auditor",d:"Check whether controls actually work and are documented."}],
 tools:["NIST CSF","ISO 27001","NDPR (Nigeria)","Coursera GRC","Excel","PhishTank","OpenDNS","Risk Registers"],
@@ -384,13 +549,64 @@ road:[{w:"Week 1",t:"Read the NIST Cybersecurity Framework and learn its five co
 let cur=0, answers=[];
 const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-function startQuiz(){ swap('screen-quiz'); cur=0; answers=[]; setStatus('In progress'); render(); }
 function setStatus(t){ document.getElementById('sub-status').textContent=t; }
 function swap(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function restart(){ setStatus('Ready'); swap('screen-intro'); cur=0; answers=[]; }
+
+/* ── Field guide ── */
+function openFields(){
+  setStatus('Reading');
+  document.getElementById('minds-grid').innerHTML=FORDER.map(k=>{
+    const p=profiles[k], col=V(TRACK[k].v);
+    return `<button class="mind" onclick="openField('${k}')">
+      <span class="m-arch"><span class="m-dot" style="background:${col}"></span>${p.arch}</span>
+      <span class="m-field">${NAMES[k]}</span>
+      <span class="m-line">${p.mind}</span>
+    </button>`;
+  }).join('');
+  document.getElementById('fg-list').innerHTML=FORDER.map((k,i)=>{
+    const p=profiles[k], col=V(TRACK[k].v);
+    return `<button class="fg-card" onclick="openField('${k}')">
+      <span class="fg-no">${String(i+1).padStart(2,'0')}</span>
+      <span class="fg-card-body">
+        <h3>${NAMES[k]} <span class="fg-pill" style="color:${col};border-color:${col}">${p.stamp}</span></h3>
+        <p>${p.sub}</p>
+      </span>
+      <span class="fg-arrow">→</span>
+    </button>`;
+  }).join('');
+  swap('screen-fields');
+}
+
+function openField(k){
+  const p=profiles[k], col=V(TRACK[k].v), bg=V(TRACK[k].bg);
+  const idx=FORDER.indexOf(k);
+  document.getElementById('fd-kicker').textContent=`Field ${idx+1} of 6`;
+  const band=document.getElementById('fd-band'); band.style.background=bg; band.style.borderColor=col;
+  const cl=document.getElementById('fd-class'); cl.style.color=col; cl.querySelector('.sq').style.background=col;
+  document.getElementById('fd-class-txt').textContent=p.class;
+  const nm=document.getElementById('fd-name'); nm.textContent=p.arch; nm.style.color=col;
+  document.getElementById('fd-tag').textContent=p.sub;
+  document.getElementById('fd-mind').innerHTML="<strong>"+NAMES[k]+".</strong> "+p.mind;
+  document.getElementById('fd-what').innerHTML=p.what;
+  document.getElementById('fd-day').innerHTML=p.day.map(d=>`<li>${d}</li>`).join('');
+  document.getElementById('fd-fits').innerHTML=p.fits;
+  document.getElementById('fd-careers').innerHTML=p.careers.map(c=>`<div class="career"><div class="c-body"><h4>${c.n}</h4><p>${c.d}</p></div></div>`).join('');
+  document.getElementById('fd-tools').innerHTML=p.tools.map(t=>`<div class="inv-item"><span class="mk">▸</span>${t}</div>`).join('');
+  document.getElementById('fd-note').textContent=p.note;
+  const prev=document.getElementById('fd-prev'), next=document.getElementById('fd-next');
+  const pk=FORDER[(idx+FORDER.length-1)%FORDER.length], nk=FORDER[(idx+1)%FORDER.length];
+  prev.textContent='‹ '+NAMES[pk]; prev.onclick=()=>openField(pk);
+  next.textContent=NAMES[nk]+' ›'; next.onclick=()=>openField(nk);
+  swap('screen-field');
+}
+
+/* ── Quiz ── */
+function startQuiz(){ swap('screen-quiz'); cur=0; answers=[]; setStatus('In progress'); render(); }
 function render(){
   const q=questions[cur];
   document.getElementById('q-cur').textContent=String(cur+1).padStart(2,'0');
@@ -423,10 +639,11 @@ function pick(i){
 function goNext(){ if(answers[cur]===undefined)return; if(cur<questions.length-1){cur++;render();}else result(); }
 function goBack(){ if(cur>0){cur--;render();} }
 
+/* ── Result ── */
 function result(){
-  const sc={red:0,blue:0,purple:0,ai:0,grc:0};
+  const sc={red:0,blue:0,purple:0,eng:0,ai:0,grc:0};
   answers.forEach((a,qi)=>{const s=questions[qi].options[a].s;for(const k in s)sc[k]+=s[k];});
-  const win=Object.keys(sc).reduce((a,b)=>sc[a]>=sc[b]?a:b);
+  const win=FORDER.reduce((a,b)=>sc[a]>=sc[b]?a:b);
   const p=profiles[win];
   const col=V(TRACK[win].v), bg=V(TRACK[win].bg);
   setStatus('Complete'); swap('screen-result');
@@ -443,7 +660,7 @@ function result(){
   document.getElementById('d-personality').innerHTML=p.personality;
 
   const max=Math.max(...Object.values(sc),1);
-  const order=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+  const order=[...FORDER].sort((a,b)=>sc[b]-sc[a]);
   document.getElementById('d-matches').innerHTML=order.map((k,idx)=>{
     const c=V(TRACK[k].v), w=Math.round((sc[k]/max)*100);
     return `<div class="m-row${idx===0?' top':''}"><span class="m-name">${NAMES[k]}</span><span class="m-track"><span class="m-bar" style="background:${c}" data-w="${w}"></span></span><span class="m-val">${w}</span></div>`;
@@ -456,8 +673,6 @@ function result(){
   setTimeout(()=>{document.querySelectorAll('.m-bar').forEach(b=>b.style.width=b.dataset.w+'%');},140);
   window._last=p.arch;
 }
-
-function restart(){ setStatus('Ready'); swap('screen-intro'); cur=0; answers=[]; }
 
 function shareResult(){
   const txt=`I took the CyberPath assessment from the Dept. of Cybersecurity, UniUyo — my profile is "${window._last}". Find your own cybersecurity path: ${location.href}`;
